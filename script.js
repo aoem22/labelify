@@ -3,190 +3,100 @@
 // --- Localization ---
 const translations = {
     en: {
-        // Hero
-        privacy_banner: "100% Local & Private - Data never leaves your computer",
-        tagline: "The smarter alternative to manual label creation.",
-        subtitle: "Upload your Shopify export. Generate a print-ready PDF with shipping labels automatically.",
-
-        // Upload
-        upload_main: 'Drop Shopify CSV "Orders Export" here',
-        upload_hint: "or click to select",
-        try_sample: "Try with sample data",
-        manual_toggle: "Enter address manually",
-
-        // Config
-        section_config: "Label Configuration",
+        section_upload: "Data Source",
+        upload_text: "Drag & drop Shopify CSV",
+        section_config: "Label Format",
         label_manufacturer: "Manufacturer",
         label_type: "Label Type",
         select_placeholder: "Select...",
+        section_designer: "Design Options",
         font_family: "Font",
         font_size: "Font Size",
-        font_bold: "Bold",
-        text_align: "Alignment",
+        font_bold: "Bold Text",
+        text_align: "Text Alignment",
         align_left: "Left",
         align_center: "Center",
         align_right: "Right",
         show_versand_an: 'Show "Ship To:"',
         include_country: "Include Country",
         show_sender: "Sender Address",
-        select_mode: "Selection Mode",
-        mode_sequential: "Sequential",
-        mode_manual: "Manual",
-
-        // Preview
+        select_mode: "Label Selection",
+        mode_sequential: "Sequential (set start)",
+        mode_manual: "Manual (click to toggle)",
+        btn_generate: "Export PDF",
+        btn_print: "Print",
         section_preview: "Preview",
         preview_hint: "Click label to set start position",
         preview_hint_manual: "Click labels to select/deselect",
-        preview_placeholder: "Select label type to preview",
+        preview_placeholder: "Upload CSV & select label type to begin",
         preview_info: "{count} labels | Page {page} | Start: #{start}",
         preview_info_manual: "{selected}/{count} labels selected",
-        btn_generate: "Export PDF",
-        btn_print: "Print",
         skipped: "Skip",
-
-        // Manual Entry
+        error_csv: "Error parsing CSV file.",
+        versand_an: "Ship To:",
+        data_source_type: "Source Type",
+        source_csv: "CSV Upload",
+        source_sample: "Sample Data",
+        source_manual: "Manual Entry",
+        load_sample: "Load Sample Data",
         manual_name: "Name",
         manual_address1: "Address Line 1",
         manual_address2: "Address Line 2",
         manual_zip: "ZIP",
         manual_city: "City",
         manual_country: "Country",
-        manual_quantity: "Qty",
+        manual_quantity: "Quantity",
         add_address: "Add Address",
         clear_all: "Clear All",
-        sample_loaded: "Sample data loaded ({count} addresses)",
-
-        // Features
-        features_title: "Why this tool is better",
-        feature1_title: "Multi-Format Support",
-        feature1_desc: "Supports all major label formats: Herma, Avery Zweckform, Dymo, Brother, Seiko. Just select your label sheet and go.",
-        feature2_title: "Instant Processing",
-        feature2_desc: "Upload your Shopify CSV and get print-ready labels in seconds. No waiting, no server delays.",
-        feature3_title: "Flexible Design",
-        feature3_desc: "Customize fonts, alignment, add sender address. Start printing from any position on partially used sheets.",
-        feature4_title: "100% Private",
-        feature4_desc: "Everything runs locally in your browser. Your customer data never leaves your computer.",
-
-        // Instructions
-        instructions_title: "How to Export from Shopify",
-        step1: 'Log into your <strong>Shopify Admin</strong>',
-        step2: 'Go to <strong>Orders</strong>',
-        step3: "Select the orders you want to print labels for",
-        step4: 'Click <strong>Export</strong> and choose CSV format',
-        step5: "Upload the exported file here",
-
-        // FAQ
-        faq_title: "Frequently Asked Questions (FAQ)",
-        faq1_q: "Is this tool really free?",
-        faq1_a: "Yes, the tool is completely free and open source. There are no hidden costs or subscriptions.",
-        faq2_q: "Is my data stored?",
-        faq2_a: "No. All processing happens 100% locally in your browser. Your data never leaves your computer.",
-        faq3_q: "Which label formats are supported?",
-        faq3_a: "We support Herma, Avery Zweckform, Dymo, Brother, Seiko, and standard A4 label sheets with various configurations.",
-        faq4_q: "Can I use partially printed label sheets?",
-        faq4_a: "Yes! Simply click on the label position where you want to start printing. The tool will skip the labels before that position.",
-
-        // Share & Footer
-        share_prompt: "Find this tool helpful?",
-        open_feedback: "Open for feedback",
-        privacy_footer: "100% Local & Private - Data never leaves your computer",
-
-        // Errors
-        error_csv: "Error parsing CSV file.",
-        versand_an: "Ship To:"
+        sample_loaded: "Sample data loaded ({count} addresses)"
     },
     de: {
-        // Hero
-        privacy_banner: "100% Lokal & Privat - Daten verlassen Ihren PC nicht",
-        tagline: "Die überlegene Alternative zur manuellen Etikettenerstellung.",
-        subtitle: "Laden Sie Ihren Shopify-Export hoch. Generieren Sie automatisch druckfertige Versandetiketten.",
-
-        // Upload
-        upload_main: 'Shopify CSV "Bestellungen exportieren" hier ablegen',
-        upload_hint: "oder klicken zum Auswählen",
-        try_sample: "Mit Beispieldaten testen",
-        manual_toggle: "Adresse manuell eingeben",
-
-        // Config
-        section_config: "Etiketten-Konfiguration",
+        section_upload: "Datenquelle",
+        upload_text: "Shopify CSV hier ablegen",
+        section_config: "Etikettenformat",
         label_manufacturer: "Hersteller",
         label_type: "Etikettentyp",
         select_placeholder: "Auswählen...",
+        section_designer: "Gestaltung",
         font_family: "Schriftart",
         font_size: "Schriftgröße",
-        font_bold: "Fett",
-        text_align: "Ausrichtung",
+        font_bold: "Fettgedruckt",
+        text_align: "Textausrichtung",
         align_left: "Links",
         align_center: "Zentriert",
         align_right: "Rechts",
         show_versand_an: '"Versand An:" anzeigen',
         include_country: "Land anzeigen",
         show_sender: "Absenderadresse",
-        select_mode: "Auswahlmodus",
-        mode_sequential: "Fortlaufend",
-        mode_manual: "Manuell",
-
-        // Preview
+        select_mode: "Etikettenauswahl",
+        mode_sequential: "Fortlaufend (Startposition)",
+        mode_manual: "Manuell (einzeln auswählen)",
+        btn_generate: "PDF Export",
+        btn_print: "Drucken",
         section_preview: "Vorschau",
         preview_hint: "Etikett anklicken für Startposition",
         preview_hint_manual: "Etiketten anklicken zum Auswählen",
-        preview_placeholder: "Etikettentyp wählen für Vorschau",
+        preview_placeholder: "CSV hochladen & Etikettentyp wählen",
         preview_info: "{count} Etiketten | Seite {page} | Start: #{start}",
         preview_info_manual: "{selected}/{count} Etiketten ausgewählt",
-        btn_generate: "PDF Export",
-        btn_print: "Drucken",
         skipped: "Leer",
-
-        // Manual Entry
+        error_csv: "Fehler beim Lesen der CSV.",
+        versand_an: "Versand An:",
+        data_source_type: "Quellentyp",
+        source_csv: "CSV-Upload",
+        source_sample: "Beispieldaten",
+        source_manual: "Manuelle Eingabe",
+        load_sample: "Beispieldaten laden",
         manual_name: "Name",
         manual_address1: "Adresszeile 1",
         manual_address2: "Adresszeile 2",
         manual_zip: "PLZ",
         manual_city: "Stadt",
         manual_country: "Land",
-        manual_quantity: "Anz",
+        manual_quantity: "Anzahl",
         add_address: "Adresse hinzufügen",
         clear_all: "Alle löschen",
-        sample_loaded: "Beispieldaten geladen ({count} Adressen)",
-
-        // Features
-        features_title: "Warum dieses Tool besser ist",
-        feature1_title: "Multi-Format Unterstützung",
-        feature1_desc: "Unterstützt alle gängigen Etikettenformate: Herma, Avery Zweckform, Dymo, Brother, Seiko. Einfach Etikettenbogen auswählen und los.",
-        feature2_title: "Sofortige Verarbeitung",
-        feature2_desc: "Laden Sie Ihre Shopify CSV hoch und erhalten Sie druckfertige Etiketten in Sekunden. Kein Warten, keine Server-Verzögerungen.",
-        feature3_title: "Flexible Gestaltung",
-        feature3_desc: "Schriftart, Ausrichtung und Absenderadresse anpassen. Drucken ab beliebiger Position auf teilweise bedruckten Bögen.",
-        feature4_title: "100% Privat",
-        feature4_desc: "Alles läuft lokal in Ihrem Browser. Ihre Kundendaten verlassen niemals Ihren Computer.",
-
-        // Instructions
-        instructions_title: "So exportieren Sie aus Shopify",
-        step1: 'Melden Sie sich in Ihrem <strong>Shopify Admin</strong> an',
-        step2: 'Gehen Sie zu <strong>Bestellungen</strong>',
-        step3: "Wählen Sie die Bestellungen für die Etiketten aus",
-        step4: 'Klicken Sie auf <strong>Exportieren</strong> und wählen Sie CSV-Format',
-        step5: "Laden Sie die exportierte Datei hier hoch",
-
-        // FAQ
-        faq_title: "Häufig gestellte Fragen (FAQ)",
-        faq1_q: "Ist das Tool wirklich kostenlos?",
-        faq1_a: "Ja, das Tool ist komplett kostenlos und Open Source. Es gibt keine versteckten Kosten oder Abos.",
-        faq2_q: "Werden meine Daten gespeichert?",
-        faq2_a: "Nein. Die Verarbeitung erfolgt zu 100% lokal in Ihrem Browser. Ihre Daten verlassen niemals Ihren Computer.",
-        faq3_q: "Welche Etikettenformate werden unterstützt?",
-        faq3_a: "Wir unterstützen Herma, Avery Zweckform, Dymo, Brother, Seiko und Standard A4-Etikettenbögen in verschiedenen Konfigurationen.",
-        faq4_q: "Kann ich teilweise bedruckte Etikettenbögen verwenden?",
-        faq4_a: "Ja! Klicken Sie einfach auf die Etikettenposition, an der der Druck beginnen soll. Das Tool überspringt die Etiketten davor.",
-
-        // Share & Footer
-        share_prompt: "Finden Sie das Tool hilfreich?",
-        open_feedback: "Offen für Vorschläge",
-        privacy_footer: "100% Lokal & Privat - Daten verlassen Ihren PC nicht",
-
-        // Errors
-        error_csv: "Fehler beim Lesen der CSV.",
-        versand_an: "Versand An:"
+        sample_loaded: "Beispieldaten geladen ({count} Adressen)"
     }
 };
 
@@ -210,11 +120,6 @@ const generateBtn = document.getElementById('generate-btn');
 const previewArea = document.getElementById('preview-area');
 const langSelect = document.getElementById('lang-select');
 
-// Sections
-const configSection = document.getElementById('config-section');
-const previewSection = document.getElementById('preview-section');
-const manualEntrySection = document.getElementById('manual-entry-section');
-
 // Designer Inputs
 const fontFamilySelect = document.getElementById('font-family');
 const fontSizeInput = document.getElementById('font-size');
@@ -231,8 +136,12 @@ const previewInfo = document.getElementById('preview-info');
 const selectModeSelect = document.getElementById('select-mode');
 
 // Data source elements
+const dataSourceSelect = document.getElementById('data-source-select');
+const csvUploadSection = document.getElementById('csv-upload-section');
+const sampleDataSection = document.getElementById('sample-data-section');
+const manualEntrySection = document.getElementById('manual-entry-section');
 const loadSampleBtn = document.getElementById('load-sample-btn');
-const manualEntryToggle = document.getElementById('manual-entry-toggle');
+const sampleInfo = document.getElementById('sample-info');
 const addManualBtn = document.getElementById('add-manual-btn');
 const manualList = document.getElementById('manual-list');
 const manualNameInput = document.getElementById('manual-name');
@@ -255,15 +164,9 @@ function applyLanguage(lang) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (translations[lang][key]) {
-            // Check if it contains HTML
-            if (translations[lang][key].includes('<')) {
-                el.innerHTML = translations[lang][key];
-            } else {
-                el.textContent = translations[lang][key];
-            }
+            el.textContent = translations[lang][key];
         }
     });
-    // Update placeholders
     if (senderTextInput) senderTextInput.placeholder = lang === 'de' ? "z.B. Mein Shop, Musterstraße 1, Berlin" : "e.g. My Shop, Street 1, City";
 }
 
@@ -274,11 +177,6 @@ function populateManufacturers() {
         option.textContent = labelDefinitions[key].name;
         manufacturerSelect.appendChild(option);
     });
-}
-
-function showAppSections() {
-    configSection.style.display = 'block';
-    previewSection.style.display = 'block';
 }
 
 function setupEventListeners() {
@@ -355,16 +253,25 @@ function setupEventListeners() {
     generateBtn.addEventListener('click', generatePDF);
     printBtn.addEventListener('click', printLabels);
 
-    // Sample data button
-    loadSampleBtn.addEventListener('click', loadSampleData);
+    // Data source switching
+    dataSourceSelect.addEventListener('change', (e) => {
+        const source = e.target.value;
+        csvUploadSection.style.display = source === 'csv' ? 'block' : 'none';
+        sampleDataSection.style.display = source === 'sample' ? 'block' : 'none';
+        manualEntrySection.style.display = source === 'manual' ? 'block' : 'none';
 
-    // Manual entry toggle
-    manualEntryToggle.addEventListener('click', () => {
-        const isVisible = manualEntrySection.style.display === 'block';
-        manualEntrySection.style.display = isVisible ? 'none' : 'block';
+        if (source !== 'csv') {
+            fileInfo.style.display = 'none';
+        }
+        if (source !== 'sample') {
+            sampleInfo.style.display = 'none';
+        }
     });
 
-    // Manual entry add button
+    // Sample data
+    loadSampleBtn.addEventListener('click', loadSampleData);
+
+    // Manual entry
     addManualBtn.addEventListener('click', addManualAddress);
 }
 
@@ -410,9 +317,6 @@ function handleFile(file) {
 
             fileInfo.textContent = `${file.name} (${currentCSVData.length} orders)`;
 
-            // Show configuration sections
-            showAppSections();
-
             if (selectedLabelType) {
                 generateBtn.disabled = false;
                 printBtn.disabled = false;
@@ -426,13 +330,11 @@ function handleFile(file) {
     });
 }
 
-// Strip leading apostrophe from zip codes
 function cleanZip(zip) {
     if (!zip) return '';
     return zip.toString().replace(/^'/, '');
 }
 
-// Map country codes to full names
 const countryNames = {
     'DE': 'GERMANY',
     'AT': 'AUSTRIA',
@@ -850,11 +752,8 @@ const sampleAddresses = [
 
 function loadSampleData() {
     currentCSVData = [...sampleAddresses];
-    fileInfo.textContent = `Sample data (${currentCSVData.length} addresses)`;
-    fileInfo.style.display = 'block';
-
-    // Show configuration sections
-    showAppSections();
+    sampleInfo.textContent = translations[currentLang].sample_loaded.replace('{count}', currentCSVData.length);
+    sampleInfo.style.display = 'block';
 
     if (selectedLabelType) {
         generateBtn.disabled = false;
@@ -890,7 +789,6 @@ function addManualAddress() {
         currentCSVData.push({ ...newAddress });
     }
 
-    // Clear form
     manualNameInput.value = '';
     manualAddress1Input.value = '';
     manualAddress2Input.value = '';
@@ -899,11 +797,7 @@ function addManualAddress() {
     manualCountryInput.value = '';
     manualQuantityInput.value = '1';
 
-    // Update list display
     updateManualList();
-
-    // Show configuration sections
-    showAppSections();
 
     if (selectedLabelType) {
         generateBtn.disabled = false;
@@ -915,14 +809,11 @@ function addManualAddress() {
 function updateManualList() {
     if (currentCSVData.length === 0) {
         manualList.innerHTML = '';
-        fileInfo.style.display = 'none';
         return;
     }
 
-    fileInfo.textContent = `${currentCSVData.length} ${currentLang === 'de' ? 'Adressen' : 'addresses'}`;
-    fileInfo.style.display = 'block';
-
-    let html = `<button class="btn btn-secondary" style="margin-top: 0.5rem; font-size: 0.8rem; padding: 0.5rem;" onclick="clearManualAddresses()">${translations[currentLang].clear_all}</button>`;
+    let html = `<div class="file-info">${currentCSVData.length} ${currentLang === 'de' ? 'Adressen' : 'addresses'}</div>`;
+    html += `<button class="btn btn-secondary" style="margin-top: 0.5rem; font-size: 0.7rem; padding: 0.4rem;" onclick="clearManualAddresses()">${translations[currentLang].clear_all}</button>`;
     manualList.innerHTML = html;
 }
 
@@ -934,7 +825,6 @@ function clearManualAddresses() {
     updatePreview();
 }
 
-// Make it globally accessible
 window.clearManualAddresses = clearManualAddresses;
 
 // Start
