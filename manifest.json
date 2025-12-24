@@ -1,0 +1,17 @@
+{
+    "name": "Labelify - Shopify Label Generator",
+    "short_name": "Labelify",
+    "description": "Free online tool to generate shipping labels from Shopify order exports",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#000000",
+    "icons": [
+        {
+            "src": "favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ],
+    "categories": ["business", "productivity", "utilities"]
+}

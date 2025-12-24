@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labelify - Free Shopify Shipping Label Generator | Print Address Labels</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Free online tool to generate shipping labels from Shopify order exports. Supports Herma, Avery, Dymo, Brother label formats. Print or export to PDF instantly.">
+    <meta name="keywords" content="Shopify labels, shipping label generator, address labels, Herma labels, Avery labels, Dymo labels, Brother labels, CSV label printer, ecommerce labels, order fulfillment">
+    <meta name="author" content="Alan Özalp">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourusername.github.io/Label_Web_App/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourusername.github.io/Label_Web_App/">
+    <meta property="og:title" content="Labelify - Free Shopify Shipping Label Generator">
+    <meta property="og:description" content="Generate shipping labels from Shopify orders instantly. Support for Herma, Avery, Dymo, Brother formats. Free, no registration required.">
+    <meta property="og:image" content="https://yourusername.github.io/Label_Web_App/og-image.png">
+    <meta property="og:site_name" content="Labelify">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://yourusername.github.io/Label_Web_App/">
+    <meta name="twitter:title" content="Labelify - Free Shopify Shipping Label Generator">
+    <meta name="twitter:description" content="Generate shipping labels from Shopify orders instantly. Support for Herma, Avery, Dymo, Brother formats.">
+    <meta name="twitter:image" content="https://yourusername.github.io/Label_Web_App/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Labelify",
+        "description": "Free online tool to generate shipping labels from Shopify order exports. Supports Herma, Avery, Dymo, Brother label formats.",
+        "url": "https://yourusername.github.io/Label_Web_App/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Shopify CSV import",
+            "Multiple label formats (Herma, Avery, Dymo, Brother)",
+            "PDF export",
+            "Direct printing",
+            "Manual address entry",
+            "Multi-language support"
+        ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Privacy Banner -->
+    <div class="privacy-banner">
+        <span class="privacy-icon">🔒</span>
+        <span data-i18n="privacy_banner">100% Local & Private - Data never leaves your computer</span>
+    </div>
+
+    <!-- Header -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="logo">Label<span class="logo-accent">ify</span></h1>
+            <p class="tagline" data-i18n="tagline">The smarter alternative to manual label creation.</p>
+            <p class="subtitle" data-i18n="subtitle">Upload your Shopify export. Generate a print-ready PDF with shipping labels automatically.</p>
+        </div>
+    </header>
+
+    <!-- Language Selector -->
+    <div class="lang-selector">
+        <select id="lang-select" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+        </select>
+    </div>
+
+    <!-- Main App Section -->
+    <main class="main-container">
+        <!-- Upload Zone -->
+        <section class="upload-section">
+            <div class="upload-card">
+                <div class="upload-zone" id="drop-zone">
+                    <div class="upload-icon">📄</div>
+                    <p class="upload-text" data-i18n="upload_main">Drop Shopify CSV "Orders Export" here</p>
+                    <p class="upload-hint" data-i18n="upload_hint">or click to select</p>
+                    <input type="file" id="file-input" accept=".csv" style="display: none;">
+                </div>
+                <div id="file-info" class="file-info" style="display: none;"></div>
+
+                <!-- Data Source Options -->
+                <div class="source-options">
+                    <button id="load-sample-btn" class="btn-link" data-i18n="try_sample">Try with sample data</button>
+                    <span class="divider">|</span>
+                    <button id="manual-entry-toggle" class="btn-link" data-i18n="manual_toggle">Enter address manually</button>
+                </div>
+
+                <!-- Manual Entry Panel (hidden by default) -->
+                <div id="manual-entry-section" class="manual-panel" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="manual_name">Name</label>
+                            <input type="text" id="manual-name" placeholder="John Doe">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="manual_address1">Address Line 1</label>
+                        <input type="text" id="manual-address1" placeholder="123 Main Street">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="manual_address2">Address Line 2</label>
+                        <input type="text" id="manual-address2" placeholder="Apt 4B (optional)">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group small">
+                            <label data-i18n="manual_zip">ZIP</label>
+                            <input type="text" id="manual-zip" placeholder="10001">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="manual_city">City</label>
+                            <input type="text" id="manual-city" placeholder="New York">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="manual_country">Country</label>
+                            <input type="text" id="manual-country" placeholder="Germany">
+                        </div>
+                        <div class="form-group small">
+                            <label data-i18n="manual_quantity">Qty</label>
+                            <input type="number" id="manual-quantity" min="1" max="100" value="1">
+                        </div>
+                    </div>
+                    <button id="add-manual-btn" class="btn btn-secondary" data-i18n="add_address">Add Address</button>
+                    <div id="manual-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configuration Section (shown after data loaded) -->
+        <section id="config-section" class="config-section" style="display: none;">
+            <div class="config-card">
+                <h2 data-i18n="section_config">Label Configuration</h2>
+
+                <div class="config-grid">
+                    <div class="form-group">
+                        <label for="manufacturer-select" data-i18n="label_manufacturer">Manufacturer</label>
+                        <select id="manufacturer-select">
+                            <option value="" data-i18n="select_placeholder">Select...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="label-type-select" data-i18n="label_type">Label Type</label>
+                        <select id="label-type-select" disabled>
+                            <option value="" data-i18n="select_placeholder">Select...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="font-family" data-i18n="font_family">Font</label>
+                        <select id="font-family">
+                            <option value="helvetica">Helvetica</option>
+                            <option value="times">Times New Roman</option>
+                            <option value="courier">Courier</option>
+                            <option value="arial">Arial</option>
+                            <option value="georgia">Georgia</option>
+                            <option value="verdana">Verdana</option>
+                            <option value="tahoma">Tahoma</option>
+                            <option value="trebuchet">Trebuchet MS</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="text-align" data-i18n="text_align">Alignment</label>
+                        <select id="text-align">
+                            <option value="left" data-i18n="align_left">Left</option>
+                            <option value="center" data-i18n="align_center">Center</option>
+                            <option value="right" data-i18n="align_right">Right</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="font_size">Font Size</label>
+                        <div class="range-group">
+                            <input type="range" id="font-size" min="8" max="16" value="10" step="1">
+                            <span id="font-size-val">10pt</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="select-mode" data-i18n="select_mode">Selection Mode</label>
+                        <select id="select-mode">
+                            <option value="sequential" data-i18n="mode_sequential">Sequential</option>
+                            <option value="manual" data-i18n="mode_manual">Manual</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="checkbox-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="font-bold">
+                        <span data-i18n="font_bold">Bold</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="include-country" checked>
+                        <span data-i18n="include_country">Include Country</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="show-versand-an">
+                        <span data-i18n="show_versand_an">Show "Ship To:"</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="show-sender">
+                        <span data-i18n="show_sender">Sender Address</span>
+                    </label>
+                </div>
+
+                <div id="sender-input-group" class="sender-input" style="display: none;">
+                    <input type="text" id="sender-text" placeholder="e.g. My Shop, Street 1, 12345 City">
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section id="preview-section" class="preview-section" style="display: none;">
+            <div class="preview-card">
+                <div class="preview-header">
+                    <h2 data-i18n="section_preview">Preview</h2>
+                    <span id="preview-info" class="preview-info" data-i18n="preview_hint">Click label to set start position</span>
+                </div>
+                <div id="preview-area" class="preview-container">
+                    <div class="preview-placeholder">
+                        <p data-i18n="preview_placeholder">Select label type to preview</p>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button id="print-btn" class="btn btn-outline" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        <span data-i18n="btn_print">Print</span>
+                    </button>
+                    <button id="generate-btn" class="btn btn-primary" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span data-i18n="btn_generate">Export PDF</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2 data-i18n="features_title">Why this tool is better</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3 data-i18n="feature1_title">Multi-Format Support</h3>
+                <p data-i18n="feature1_desc">Supports all major label formats: Herma, Avery Zweckform, Dymo, Brother, Seiko. Just select your label sheet and go.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 data-i18n="feature2_title">Instant Processing</h3>
+                <p data-i18n="feature2_desc">Upload your Shopify CSV and get print-ready labels in seconds. No waiting, no server delays.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 data-i18n="feature3_title">Flexible Design</h3>
+                <p data-i18n="feature3_desc">Customize fonts, alignment, add sender address. Start printing from any position on partially used sheets.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3 data-i18n="feature4_title">100% Private</h3>
+                <p data-i18n="feature4_desc">Everything runs locally in your browser. Your customer data never leaves your computer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructions Section -->
+    <section class="instructions-section">
+        <h2 data-i18n="instructions_title">How to Export from Shopify</h2>
+        <div class="instructions-card">
+            <ol class="instructions-list">
+                <li data-i18n="step1">Log into your <strong>Shopify Admin</strong></li>
+                <li data-i18n="step2">Go to <strong>Orders</strong></li>
+                <li data-i18n="step3">Select the orders you want to print labels for</li>
+                <li data-i18n="step4">Click <strong>Export</strong> and choose CSV format</li>
+                <li data-i18n="step5">Upload the exported file here</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <h2 data-i18n="faq_title">Frequently Asked Questions (FAQ)</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3 data-i18n="faq1_q">Is this tool really free?</h3>
+                <p data-i18n="faq1_a">Yes, the tool is completely free and open source. There are no hidden costs or subscriptions.</p>
+            </div>
+            <div class="faq-item">
+                <h3 data-i18n="faq2_q">Is my data stored?</h3>
+                <p data-i18n="faq2_a">No. All processing happens 100% locally in your browser. Your data never leaves your computer.</p>
+            </div>
+            <div class="faq-item">
+                <h3 data-i18n="faq3_q">Which label formats are supported?</h3>
+                <p data-i18n="faq3_a">We support Herma, Avery Zweckform, Dymo, Brother, Seiko, and standard A4 label sheets with various configurations.</p>
+            </div>
+            <div class="faq-item">
+                <h3 data-i18n="faq4_q">Can I use partially printed label sheets?</h3>
+                <p data-i18n="faq4_a">Yes! Simply click on the label position where you want to start printing. The tool will skip the labels before that position.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Section -->
+    <section class="share-section">
+        <p data-i18n="share_prompt">Find this tool helpful?</p>
+        <div class="share-buttons">
+            <a href="https://twitter.com/intent/tweet?text=Check%20out%20Labelify%20-%20Free%20Shopify%20Label%20Generator&url=" target="_blank" class="btn btn-dark">Share on X</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=" target="_blank" class="btn btn-blue">Share on LinkedIn</a>
+            <a href="mailto:?subject=Labelify - Free Shopify Label Generator&body=Check out this free tool for generating shipping labels from Shopify exports:" class="btn btn-outline">Send via Email</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Developed by <strong>Alan Özalp</strong></p>
+        <p class="contact">
+            <span>📧 Contact: al.oezalp@gmail.com</span>
+            <span class="separator">•</span>
+            <span data-i18n="open_feedback">Open for feedback</span>
+        </p>
+        <p class="privacy-footer">
+            <span class="privacy-icon">🔒</span>
+            <span data-i18n="privacy_footer">100% Local & Private - Data never leaves your computer</span>
+        </p>
+        <p class="copyright">Free to use</p>
+    </footer>
+
+    <script src="labels.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
